@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b18">
+  <title>WS TOPUP — Top Up Game Cepat & Mudah</title>
+  <meta name="description" content="Top up game favoritmu dengan mudah di WS TOPUP. Pilih game, nominal, dan lanjutkan pesanan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement"><span class="pulse"></span> Layanan pemesanan WS TOPUP sudah dibuka <span class="announce-tag">BETA</span></div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="WS TOPUP Beranda"><span class="brand-mark">WS</span><span>WS<span class="brand-accent">TOPUP</span><small>GAME CURRENCY STORE</small></span></a>
+    <nav class="desktop-nav"><a href="#beranda">Beranda</a><a href="#games">Daftar Game</a><a href="#cara">Cara Order</a><a href="#bantuan">Bantuan</a></nav>
+    <button class="cart-button" id="cartOpen" type="button" aria-label="Buka keranjang"><span>Keranjang</span><b id="cartCount">0</b></button>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="hero-glow"></div>
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> TOP UP GAME FAVORITMU</div>
+        <h1>Main terus.<br><span>Level up</span> tanpa batas.</h1>
+        <p>Top up diamond, UC, dan kebutuhan game favoritmu dengan proses pemesanan yang simpel di WS TOPUP.</p>
+        <div class="hero-actions"><a class="primary-btn" href="#games">Pilih Game <span>↗</span></a><a class="text-btn" href="#cara">Cara pemesanan <span>↓</span></a></div>
+        <div class="hero-proof"><div class="proof-avatars"><i>W</i><i>S</i><i>+</i></div><span><strong>WS TOPUP</strong><br>Teman push rank kamu</span></div>
+      </div>
+      <div class="hero-art" aria-label="Ilustrasi game">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-diamond">◆</div>
+        <div class="float-card float-card-top"><span class="float-icon">✦</span><span><b>TOP UP</b><small>Isi ulang game</small></span><strong>+</strong></div>
+        <div class="game-tile tile-ml"><span>ML</span><small>MOBILE LEGENDS</small></div>
+        <div class="game-tile tile-ff"><span>FF</span><small>FREE FIRE</small></div>
+        <div class="game-tile tile-pubg"><span>P</span><small>PUBG MOBILE</small></div>
+        <div class="float-card float-card-bottom"><span class="check-icon">✓</span><span><b>Pesan dengan mudah</b><small>Pilih produk & lanjutkan</small></span></div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div><span class="trust-icon">⚡</span><span><b>Proses simpel</b><small>Pemesanan praktis</small></span></div>
+      <div><span class="trust-icon">🎮</span><span><b>Game populer</b><small>Pilihan favorit gamer</small></span></div>
+      <div><span class="trust-icon">💬</span><span><b>Bantuan langsung</b><small>Hubungi admin</small></span></div>
+    </section>
+
+    <section class="games-section section-wrap" id="games">
+      <div class="section-heading"><div><div class="eyebrow">KATALOG PRODUK</div><h2>Pilih game <span>favoritmu.</span></h2><p>Pilih game untuk melihat pilihan nominal top up.</p></div><div class="search-box"><span>⌕</span><input id="gameSearch" type="search" placeholder="Cari game..." aria-label="Cari game"></div></div>
+      <div class="game-grid" id="gameGrid"></div>
+    </section>
+
+    <section class="how-section" id="cara">
+      <div class="section-wrap">
+        <div class="section-heading centered"><div class="eyebrow">GAMPANG BANGET</div><h2>Top up dalam <span>3 langkah.</span></h2><p>Mulai dari pilih game sampai mengirim detail pesanan.</p></div>
+        <div class="steps">
+          <article class="step"><div class="step-number">01</div><div class="step-icon">🎯</div><h3>Pilih produk</h3><p>Pilih game dan nominal top up yang kamu inginkan.</p></article>
+          <article class="step"><div class="step-number">02</div><div class="step-icon">🪪</div><h3>Isi data akun</h3><p>Masukkan Player ID dan informasi server jika diperlukan.</p></article>
+          <article class="step"><div class="step-number">03</div><div class="step-icon">💬</div><h3>Kirim pesanan</h3><p>Periksa ringkasan lalu lanjutkan melalui WhatsApp admin.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="help-section section-wrap" id="bantuan">
+      <div class="help-card"><div><div class="eyebrow">BUTUH BANTUAN?</div><h2>Admin WS TOPUP<br><span>siap membantu.</span></h2><p>Hubungi admin jika kamu butuh bantuan memilih produk atau melakukan pemesanan.</p></div><a class="primary-btn" id="helpWhatsapp" href="#" target="_blank" rel="noopener">Chat Admin <span>↗</span></a></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">WS</span><span>WS<span class="brand-accent">TOPUP</span><small>GAME CURRENCY STORE</small></span></a><p>© <span id="year"></span> WS TOPUP. Dibuat untuk para gamer.</p><span class="footer-note">Main nyaman, top up gampang.</span></footer>
+
+  <div class="modal-backdrop" id="productModal" aria-hidden="true">
+    <section class="modal product-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" data-close aria-label="Tutup">×</button>
+      <div class="modal-game-head"><div class="modal-game-icon" id="modalIcon">ML</div><div><div class="eyebrow">PILIH NOMINAL</div><h2 id="modalTitle">Mobile Legends</h2><p id="modalSubtitle">Diamond</p></div></div>
+      <form id="orderForm">
+        <label class="field-label" for="playerId">Player ID <span>*</span></label><input class="field" id="playerId" required placeholder="Masukkan Player ID">
+        <div id="serverField"><label class="field-label" for="serverId">Zone / Server ID <span class="optional">(jika diperlukan)</span></label><input class="field" id="serverId" placeholder="Masukkan Zone ID"></div>
+        <div class="field-label product-label">Pilih nominal <span>*</span></div><div class="denom-grid" id="denomGrid"></div>
+        <button class="primary-btn full-btn" type="submit">Tambah ke keranjang <span>＋</span></button>
+      </form>
+    </section>
+  </div>
+
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Keranjang belanja">
+    <div class="drawer-head">
+      <button class="modal-close" id="cartClose" type="button" aria-label="Tutup keranjang">×</button>
+      <div class="eyebrow">PESANAN KAMU</div><h2>Keranjang</h2>
+    </div>
+    <div class="cart-items" id="cartItems"><div class="empty-cart"><span>🛒</span><b>Keranjang masih kosong</b><p>Pilih game dan nominal untuk mulai memesan.</p></div></div>
+    <div class="cart-bottom">
+      <div class="total-line"><span>Total sementara</span><strong id="cartTotal">Rp0</strong></div>
+      <button class="primary-btn full-btn" id="checkoutBtn" type="button">Lanjut checkout <span>→</span></button>
+      <small>Harga dan stok akan dikonfirmasi admin sebelum pembayaran.</small>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="checkoutModal" aria-hidden="true">
+    <section class="modal checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button class="modal-close" type="button" data-close aria-label="Tutup">×</button>
+      <div class="eyebrow">LANGKAH TERAKHIR</div>
+      <h2 id="checkoutTitle">Konfirmasi pesanan</h2>
+      <p class="modal-intro">Isi data kontak dan pilih metode pembayaran yang diinginkan. Admin akan mengonfirmasi detail pembayaran melalui WhatsApp.</p>
+      <label class="field-label" for="customerName">Nama pemesan <span>*</span></label>
+      <input class="field" id="customerName" required placeholder="Nama kamu">
+      <label class="field-label" for="customerContact">Nomor WhatsApp <span>*</span></label>
+      <input class="field" id="customerContact" type="tel" required placeholder="Contoh: 08xxxxxxxxxx">
+      <label class="field-label" for="paymentMethod">Metode pembayaran <span>*</span></label>
+      <select class="field" id="paymentMethod" required>
+        <option value="">Pilih metode pembayaran</option>
+        <option value="QRIS">QRIS</option>
+        <option value="DANA">DANA</option>
+        <option value="GoPay">GoPay</option>
+        <option value="OVO">OVO</option>
+        <option value="Transfer Bank">Transfer Bank</option>
+      </select>
+      <div class="checkout-summary" id="checkoutSummary"></div>
+      <button class="primary-btn full-btn" id="sendOrder" type="button">Kirim pesanan ke WhatsApp <span>↗</span></button>
+      <small class="disclaimer">Jangan melakukan pembayaran sebelum menerima konfirmasi resmi dari admin WS TOPUP.</small>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
