@@ -69,6 +69,7 @@ const safe = s => String(s).replace(/[&<>"']/g,c=>({
 // INFORMASI PEMBAYARAN
 // ==========================================
 
+
 function setupPaymentInfo() {
   const paymentSelect = $("#paymentMethod");
   if (!paymentSelect) return;
@@ -89,25 +90,56 @@ function setupPaymentInfo() {
       font-size:13px;
       line-height:1.6;
     `;
-
-    paymentSelect.insertAdjacentElement("afterend",info);
+    paymentSelect.insertAdjacentElement("afterend", info);
   }
 
   function updatePaymentInfo() {
     const payment = paymentSelect.value;
 
-    if (payment === "DANA") {
+    if (payment === "QRIS") {
+      info.style.display = "block";
+      info.innerHTML = `
+        <b style="display:block;margin-bottom:10px">
+          Pembayaran QRIS WS TOPUP
+        </b>
+
+        <img
+          src="qris-wstopup.jpg"
+          alt="QRIS WS TOPUP"
+          style="
+            display:block;
+            width:100%;
+            max-width:280px;
+            margin:10px auto;
+            border-radius:12px;
+            background:white;
+            padding:8px;
+          "
+        >
+
+        <p style="text-align:center;color:#c4c9dc">
+          Scan QRIS menggunakan aplikasi pembayaran Anda.
+          Periksa nama penerima dan nominal sebelum membayar.
+        </p>
+
+        <p style="color:#65e5e2;text-align:center">
+          Silakan kirim bukti pembayaran kepada admin WS TOPUP.
+        </p>
+      `;
+    } else if (payment === "DANA") {
       info.style.display = "block";
       info.innerHTML = `
         <b style="display:block;margin-bottom:8px">
           Pembayaran DANA WS TOPUP
         </b>
+
         <div style="margin-bottom:10px">
           Nomor DANA:
           <strong style="font-size:17px;color:#65e5e2">
             ${DANA_NUMBER}
           </strong>
         </div>
+
         <button type="button" id="copyDana"
           style="
             padding:10px 14px;
@@ -120,21 +152,22 @@ function setupPaymentInfo() {
           ">
           Salin Nomor DANA
         </button>
+
         <p style="margin:10px 0 0;color:#c4c9dc">
-          Pastikan konfirmasi kepada admin sebelum melakukan pembayaran.
-          Periksa kembali nama penerima dan jumlah pembayaran.
+          Pastikan nama penerima dan jumlah pembayaran benar.
+          Konfirmasi kepada admin sebelum membayar.
         </p>
       `;
 
-      $("#copyDana").addEventListener("click",copyDanaNumber);
+      $("#copyDana").addEventListener("click", copyDanaNumber);
     } else if (payment) {
       info.style.display = "block";
       info.innerHTML = `
         <b>Instruksi Pembayaran ${safe(payment)}</b>
         <p style="margin:6px 0 0;color:#c4c9dc">
-          Silakan hubungi admin WS TOPUP untuk mendapatkan
-          instruksi pembayaran ${safe(payment)}.
-          Jangan melakukan pembayaran sebelum mendapat konfirmasi admin.
+          Hubungi admin WS TOPUP untuk instruksi pembayaran
+          ${safe(payment)}.
+          Jangan membayar sebelum mendapat konfirmasi admin.
         </p>
       `;
     } else {
@@ -143,7 +176,7 @@ function setupPaymentInfo() {
     }
   }
 
-  paymentSelect.addEventListener("change",updatePaymentInfo);
+  paymentSelect.addEventListener("change", updatePaymentInfo);
   updatePaymentInfo();
 }
 
