@@ -70,6 +70,7 @@ const safe = s => String(s).replace(/[&<>"']/g,c=>({
 // ==========================================
 
 
+
 function setupPaymentInfo() {
   const paymentSelect = $("#paymentMethod");
   if (!paymentSelect) return;
@@ -91,6 +92,41 @@ function setupPaymentInfo() {
       line-height:1.6;
     `;
     paymentSelect.insertAdjacentElement("afterend", info);
+  }
+
+  async function copyPaymentValue(value, label) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(value);
+      } else {
+        const temp = document.createElement("textarea");
+        temp.value = value;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+
+        const copied = document.execCommand("copy");
+        temp.remove();
+
+        if (!copied) throw new Error("Gagal menyalin");
+      }
+
+      toast(label + " berhasil disalin.");
+    } catch (error) {
+      toast("Tidak bisa menyalin. Silakan salin manual.");
+    }
+  }
+
+  function addCopyButtons() {
+    info.querySelectorAll("[data-copy-value]").forEach(button => {
+      button.addEventListener("click", () => {
+        copyPaymentValue(
+          button.dataset.copyValue,
+          button.dataset.copyLabel
+        );
+      });
+    });
   }
 
   function updatePaymentInfo() {
@@ -160,6 +196,117 @@ function setupPaymentInfo() {
       `;
 
       $("#copyDana").addEventListener("click", copyDanaNumber);
+
+    } else if (payment === "OVO" || payment === "GoPay") {
+      const number = "085210898212";
+
+      info.style.display = "block";
+      info.innerHTML = `
+        <b style="display:block;margin-bottom:10px">
+          Pembayaran ${payment} WS TOPUP
+        </b>
+
+        <p>Nomor tujuan:</p>
+
+        <strong style="font-size:19px;color:#65e5e2">
+          ${number}
+        </strong>
+
+        <br><br>
+
+        <button type="button"
+          data-copy-value="${number}"
+          data-copy-label="Nomor ${payment}"
+          style="
+            padding:10px 14px;
+            border:0;
+            border-radius:8px;
+            background:#65e5e2;
+            color:#090b18;
+            font-weight:bold;
+          ">
+          Salin Nomor ${payment}
+        </button>
+
+        <p style="margin-top:10px;color:#c4c9dc">
+          Pastikan nama penerima dan jumlah pembayaran benar.
+          Kirim bukti pembayaran kepada admin WS TOPUP.
+        </p>
+      `;
+
+      addCopyButtons();
+
+    } else if (payment === "Transfer Bank") {
+      info.style.display = "block";
+      info.innerHTML = `
+        <b style="display:block;margin-bottom:12px">
+          Transfer Bank WS TOPUP
+        </b>
+
+        <div style="margin-bottom:16px">
+          <strong style="color:#65e5e2;font-size:16px">
+            Bank Syariah Indonesia (BSI)
+          </strong>
+
+          <p style="margin:5px 0">
+            Nomor rekening: <strong>7315880631</strong>
+          </p>
+
+          <p style="margin:5px 0">
+            Atas nama: Wahdatul Samawi
+          </p>
+
+          <button type="button"
+            data-copy-value="7315880631"
+            data-copy-label="Nomor rekening BSI"
+            style="
+              padding:9px 12px;
+              border:0;
+              border-radius:8px;
+              background:#65e5e2;
+              color:#090b18;
+              font-weight:bold;
+            ">
+            Salin Rekening BSI
+          </button>
+        </div>
+
+        <div style="border-top:1px solid #414763;padding-top:12px">
+          <strong style="color:#65e5e2;font-size:16px">
+            SeaBank
+          </strong>
+
+          <p style="margin:5px 0">
+            Nomor rekening: <strong>901107491311</strong>
+          </p>
+
+          <p style="margin:5px 0">
+            Atas nama: Wahdatul Samawi
+          </p>
+
+          <button type="button"
+            data-copy-value="901107491311"
+            data-copy-label="Nomor rekening SeaBank"
+            style="
+              padding:9px 12px;
+              border:0;
+              border-radius:8px;
+              background:#65e5e2;
+              color:#090b18;
+              font-weight:bold;
+            ">
+            Salin Rekening SeaBank
+          </button>
+        </div>
+
+        <p style="margin-top:12px;color:#c4c9dc">
+          Pilih salah satu rekening. Pastikan nama penerima
+          dan jumlah pembayaran benar.
+        </p>
+      `;
+
+      addCopyButtons();
+
     } else if (payment) {
       info.style.display = "block";
       info.innerHTML = `
@@ -179,6 +326,7 @@ function setupPaymentInfo() {
   paymentSelect.addEventListener("change", updatePaymentInfo);
   updatePaymentInfo();
 }
+
 
 async function copyDanaNumber() {
   try {
@@ -458,9 +606,25 @@ Harga contoh: ${x.priceText}`
 
   const subtotal = cart.reduce((s,x) => s + x.price,0);
 
-  const paymentDetail = payment === "DANA"
-    ? `\nNomor tujuan DANA: ${DANA_NUMBER}\nStatus: Menunggu konfirmasi admin.`
-    : "\nInstruksi pembayaran: Mohon diberikan oleh admin.";
+  
+let paymentDetail = "";
+
+if (payment === "QRIS") {
+  paymentDetail = "\nPembayaran menggunakan QRIS WS TOPUP.";
+} else if (payment === "DANA") {
+  paymentDetail = `\nNomor tujuan DANA: ${DANA_NUMBER}`;
+} else if (payment === "OVO") {
+  paymentDetail = "\nNomor tujuan OVO: 085210898212";
+} else if (payment === "GoPay") {
+  paymentDetail = "\nNomor tujuan GoPay: 085210898212";
+} else if (payment === "Transfer Bank") {
+  paymentDetail =
+    "\nPilihan rekening transfer:" +
+    "\nBSI: 7315880631 a.n. Wahdatul Samawi" +
+    "\nSeaBank: 901107491311 a.n. Wahdatul Samawi";
+}
+
+paymentDetail += "\nStatus: Menunggu konfirmasi admin.";
 
   const msg = `Halo admin WS TOPUP!
 
