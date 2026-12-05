@@ -9,7 +9,8 @@ const DANA_NUMBER = "085210898212";
 const games = [
   {
     id:"ml",name:"Mobile Legends",subtitle:"Diamond",
-    short:"ML",className:"cover-ml",
+short:"ML",className:"cover-ml",
+image:"1000259625.webp",
     items:[
       ["86 Diamonds","Rp20.000"],
       ["172 Diamonds","Rp39.000"],
@@ -365,7 +366,9 @@ function renderGames(filter = "") {
         tabindex="0"
         role="button"
         aria-label="Pilih ${g.name}">
-        <div class="game-cover ${g.className}">${g.short}</div>
+        <div class="game-cover ${g.className}">
+  ${g.image ? `<img src="${g.image}" alt="${g.name}" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">` : g.short}
+</div>
         <div class="game-info">
           <h3>${g.name}</h3>
           <p>${g.subtitle} • ${g.items.length} pilihan</p>
