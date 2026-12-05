@@ -20,9 +20,10 @@ image:"1000259625.webp",
       ["706 Diamonds","Rp154.000"]
     ]
   },
-  {
+    {
     id:"ff",name:"Free Fire",subtitle:"Diamond",
     short:"FF",className:"cover-ff",
+    image:"images.jpeg",
     items:[
       ["70 Diamonds","Rp10.000"],
       ["140 Diamonds","Rp20.000"],
@@ -32,9 +33,10 @@ image:"1000259625.webp",
       ["2.180 Diamonds","Rp290.000"]
     ]
   },
-  {
+    {
     id:"pubg",name:"PUBG Mobile",subtitle:"UC",
     short:"P",className:"cover-pubg",
+    image:"f3958fd8814bbe41a967f6aaab3ec533396d9b39b9684cb003cdf75461889bdd_600.jpeg",
     items:[
       ["60 UC","Rp16.000"],
       ["325 UC","Rp79.000"],
@@ -45,6 +47,7 @@ image:"1000259625.webp",
     ]
   }
 ];
+
 
 let selectedGame = null;
 let selectedItem = null;
